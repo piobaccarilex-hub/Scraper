@@ -133,17 +133,21 @@ def estrai(html, url):
     }
 
 
+def scarica_annuncio(url):
+    url = url_annuncio(url)
+    richiesta = Request(url, headers={"User-Agent": "ScraperAnnunci/1.0", "Accept-Language": "it"})
+    with build_opener(SoloAnnunci()).open(richiesta, timeout=20) as risposta:
+        html = risposta.read().decode("utf-8")
+    return estrai(html, url)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url", help="URL pubblico dell’annuncio di affitto")
     parser.add_argument("--csv", metavar="FILE", help="Esporta il risultato in un nuovo file CSV")
     argomenti = parser.parse_args()
     try:
-        url = url_annuncio(argomenti.url)
-        richiesta = Request(url, headers={"User-Agent": "ScraperAnnunci/1.0", "Accept-Language": "it"})
-        with build_opener(SoloAnnunci()).open(richiesta, timeout=20) as risposta:
-            html = risposta.read().decode("utf-8")
-        risultato = estrai(html, url)
+        risultato = scarica_annuncio(argomenti.url)
         if argomenti.csv:
             with open(argomenti.csv, "x", encoding="utf-8-sig", newline="") as file:
                 writer = csv.DictWriter(file, fieldnames=risultato, delimiter=";")

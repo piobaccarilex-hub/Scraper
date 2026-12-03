@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estrai costi e contatti da un annuncio di affitto su Immobiliare.it.">
+  <title>Scheda Affitto</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell brand"><span class="brand-mark" aria-hidden="true">⌂</span> Scheda Affitto</div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <h1>Leggi un annuncio<br>di affitto</h1>
+      <p>Inserisci un link di Immobiliare.it per vedere immobile, costi e contatti in un’unica scheda.</p>
+    </section>
+    <form class="panel lookup" id="lookup">
+      <label for="url">URL dell’annuncio</label>
+      <div class="input-row">
+        <input id="url" name="url" type="url" inputmode="url" required maxlength="2000"
+          placeholder="https://www.immobiliare.it/annunci/…" autocomplete="url" spellcheck="false">
+        <button type="submit">Estrai dati</button>
+      </div>
+      <p id="status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <section class="panel result" id="result" aria-labelledby="titolo-scheda" hidden>
+      <div class="result-header">
+        <h2 id="titolo-scheda">Dati dell’annuncio</h2>
+        <a id="source" target="_blank" rel="noopener noreferrer">Apri annuncio originale</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Tipologia immobile</dt><dd id="tipologia_immobile"></dd></div>
+        <div><dt>Indirizzo</dt><dd id="indirizzo"></dd></div>
+      </dl>
+      <dl class="costs">
+        <div><dt>Canone mensile</dt><dd id="canone_locazione_eur_mese"></dd></div>
+        <div><dt>Spese condominiali</dt><dd id="spese_condominiali_eur_mese"></dd></div>
+        <div class="total"><dt>Totale mensile</dt><dd id="canone_totale_eur_mese"></dd></div>
+      </dl>
+      <dl class="facts contacts">
+        <div><dt>Nome agente</dt><dd id="nome_agente"></dd></div>
+        <div><dt>Agenzia</dt><dd id="agenzia"></dd></div>
+        <div><dt>Cellulare</dt><dd id="contatto_mobile"></dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
